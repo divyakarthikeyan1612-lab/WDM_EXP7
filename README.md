@@ -42,19 +42,22 @@ def hits_algorithm(adjacency_matrix, max_iterations=100, tol=1.0e-6):
     authority_scores = np.ones(num_nodes)
     hub_scores = np.ones(num_nodes)
     
-    for i in range(max_iterations):
-        # Authority update
 
-             /*WRITE YOUR CODE HERE
-        
-        # Hub update
+ for i in range(max_iterations):
+        print("Iteration:", i + 1)
+                # Authority update
+        new_authority_scores = adjacency_matrix.T @ hub_scores
 
-             /*WRITE YOUR CODE HERE
-        
-        # Check convergence
+        # Normalize authority scores
+        new_authority_scores = new_authority_scores / np.linalg.norm(new_authority_scores)
+                # Hub update
+        new_hub_scores = adjacency_matrix @ new_authority_scores
 
-             /*WRITE YOUR CODE HERE
-        
+        # Normalize hub scores
+        new_hub_scores = new_hub_scores / np.linalg.norm(new_hub_scores)
+                # Check convergence
+        authority_diff = np.linalg.norm(new_authority_scores - authority_scores)
+        hub_diff = np.linalg.norm(new_hub_scores - hub_scores)
         if authority_diff < tol and hub_diff < tol:
             break
         
